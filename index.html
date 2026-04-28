@@ -1,11 +1,732 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amara Couture — African Fashion, Redefined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #C9A227;
+    --gold-light: #e4bf5a;
+    --gold-pale: #f5e9c8;
+    --cream: #FAF7F2;
+    --beige: #F0EBE3;
+    --warm-white: #FDFAF6;
+    --text-dark: #1a1208;
+    --text-mid: #4a3f2e;
+    --text-light: #8a7a68;
+    --border: rgba(201,162,39,0.22);
+    --charcoal: #1c1410;
+    --accent: #5c3d1e;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; font-weight: 300; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--beige); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px;
+    background: rgba(250,247,242,0.94);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled { height: 56px; box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 3.5vw, 1.35rem);
+    font-weight: 600; letter-spacing: 0.13em;
+    color: var(--charcoal); text-decoration: none; text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none; position: relative; padding-bottom: 2px; transition: color 0.3s;
+  }
+  .nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--gold); transition:width 0.3s; }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { background: var(--charcoal) !important; color: #fff !important; padding: 0.5rem 1.2rem !important; border-radius: 2px; transition: background 0.3s !important; }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--charcoal) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); transition: all 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: var(--warm-white); flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .mobile-menu.open { opacity: 1; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; color: var(--text-dark); text-decoration: none; letter-spacing: 0.08em; transition: color 0.3s; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 1.5rem; right: 5vw; font-size: 1.8rem; cursor: pointer; color: var(--text-mid); }
+  @media (max-width: 899px) { .hamburger { display: flex; } .nav-links { display: none; } }
+  @media (min-width: 900px) { .hamburger { display: none !important; } .nav-links { display: flex !important; } }
+
+  /* HERO */
+  .hero { min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .hero-photo {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=80&fit=crop') center top / cover no-repeat;
+  }
+  .hero-gradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,14,6,0.88) 0%, rgba(26,14,6,0.3) 50%, rgba(26,14,6,0.12) 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 6vw 12vw; animation: fadeUp 1.2s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+  .hero-label { font-size: 0.63rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-label::before { content:''; display:block; width:1.8rem; height:1px; background:var(--gold); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 11vw, 5.5rem); font-weight: 300; line-height: 1.05; color: #fff; margin-bottom: 1rem; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: clamp(0.8rem, 2.5vw, 1rem); color: rgba(255,255,255,0.72); letter-spacing: 0.05em; max-width: 28rem; line-height: 1.75; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .btn-primary { display:inline-flex; align-items:center; gap:0.6rem; background:var(--gold); color:var(--charcoal); padding:0.9rem 1.8rem; font-size:0.72rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; border-radius:2px; border:1px solid var(--gold); transition:all 0.35s; }
+  .btn-primary:hover { background:transparent; color:var(--gold); }
+  .btn-ghost { display:inline-flex; align-items:center; gap:0.6rem; background:transparent; color:#fff; padding:0.9rem 1.8rem; font-size:0.72rem; font-weight:400; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; border-radius:2px; border:1px solid rgba(255,255,255,0.38); transition:all 0.35s; }
+  .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+  .hero-scroll { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:0.5rem; color:rgba(255,255,255,0.45); font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; animation:bounce 2.2s ease-in-out infinite; }
+  .scroll-line { width:1px; height:36px; background:linear-gradient(to bottom, var(--gold), transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* MARQUEE */
+  .marquee-wrap { background: var(--charcoal); padding: 0.85rem 0; overflow: hidden; }
+  .marquee-inner { display:flex; gap:3rem; animation:marquee 22s linear infinite; white-space:nowrap; }
+  .marquee-inner span { font-size:0.63rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); flex-shrink:0; }
+  .marquee-inner .dot { color:rgba(255,255,255,0.25); letter-spacing:0; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* UTILITIES */
+  section { overflow: hidden; }
+  .section-label { font-size:0.62rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:0.8rem; margin-bottom:1rem; }
+  .section-label::before { content:''; display:block; width:1.4rem; height:1px; background:var(--gold); }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,7vw,3.4rem); font-weight:400; line-height:1.15; color:var(--text-dark); }
+  .section-title em { font-style:italic; color:var(--gold); }
+
+  /* COLLECTION */
+  #collection { padding: 5.5rem 0 4.5rem; background: var(--warm-white); }
+  .collection-header { padding: 0 6vw; margin-bottom: 2.5rem; }
+  .collection-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:0 3px; }
+  .card { position:relative; overflow:hidden; cursor:pointer; background:#111; }
+  .card.tall { grid-row:span 2; }
+  .card-img { width:100%; height:100%; min-height:200px; object-fit:cover; display:block; transition:transform 0.7s ease, filter 0.5s; filter:brightness(0.9); }
+  .card.tall .card-img { min-height:440px; }
+  .card:hover .card-img { transform:scale(1.06); filter:brightness(0.75); }
+  .card-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(26,14,6,0.82) 0%,transparent 55%); opacity:0; transition:opacity 0.4s; display:flex; flex-direction:column; justify-content:flex-end; padding:1.2rem; }
+  .card:hover .card-overlay { opacity:1; }
+  .card-name { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:#fff; font-style:italic; margin-bottom:0.25rem; }
+  .card-cat { font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+  .card-label { position:absolute; bottom:0; left:0; right:0; padding:2.5rem 1rem 0.9rem; background:linear-gradient(to top,rgba(26,14,6,0.72),transparent); pointer-events:none; }
+  .card-label-name { font-family:'Cormorant Garamond',serif; font-size:0.9rem; color:#fff; font-style:italic; }
+  .card-label-cat { font-size:0.55rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-light); }
+
+  /* ABOUT PREVIEW */
+  #about-preview { padding: 5.5rem 6vw; background: var(--cream); display: grid; gap: 3rem; }
+  .about-photo-wrap { position:relative; }
+  .about-photo { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; border-radius:2px; filter:brightness(0.95) saturate(1.05); }
+  .about-photo-wrap::after { content:''; position:absolute; bottom:-1rem; right:-1rem; width:55%; height:55%; border:1px solid var(--gold); border-radius:2px; z-index:-1; }
+  .about-photo-wrap::before { content:''; position:absolute; top:-0.8rem; left:-0.8rem; width:38%; height:38%; border:1px solid var(--border); border-radius:2px; z-index:-1; }
+  .about-text { display:flex; flex-direction:column; gap:1.5rem; }
+  .about-quote { font-family:'Cormorant Garamond',serif; font-size:clamp(1.2rem,4.5vw,1.75rem); font-style:italic; line-height:1.55; color:var(--text-dark); border-left:2px solid var(--gold); padding-left:1.2rem; }
+  .about-body { font-size:0.88rem; line-height:1.92; color:var(--text-light); }
+  .about-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; border-top:1px solid var(--border); padding-top:2rem; }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:var(--charcoal); display:block; }
+  .stat-label { font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-light); }
+  .read-more { display:inline-flex; align-items:center; gap:0.5rem; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--charcoal); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:2px; transition:color 0.3s; width:fit-content; }
+  .read-more:hover { color:var(--gold); }
+
+  /* SERVICES — dark but subtle */
+  #services { padding: 5.5rem 6vw; background: var(--charcoal); position: relative; overflow: hidden; }
+  #services::before { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=60') center/cover no-repeat; opacity:0.06; }
+  .services-header { margin-bottom:3rem; position:relative; }
+  .services-header .section-label { color:var(--gold-light); }
+  .services-header .section-title { color:#fff; }
+  .services-grid { display:grid; gap:1px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.07); position:relative; }
+  .service-card { padding:2rem 1.5rem; transition:background 0.3s; }
+  .service-card:hover { background:rgba(255,255,255,0.04); }
+  .service-num { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; color:rgba(201,162,39,0.18); line-height:1; margin-bottom:0.8rem; }
+  .service-icon { font-size:1.4rem; margin-bottom:0.8rem; }
+  .service-name { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:#fff; margin-bottom:0.5rem; }
+  .service-desc { font-size:0.82rem; color:rgba(255,255,255,0.5); line-height:1.75; }
+
+  /* PROCESS */
+  #process { padding: 5.5rem 6vw; background: var(--beige); }
+  .process-header { margin-bottom:3rem; }
+  .process-step { display:grid; grid-template-columns:2.8rem 1fr; gap:1.5rem; padding:2rem 0; border-bottom:1px solid var(--border); align-items:start; }
+  .process-step:last-child { border-bottom:none; }
+  .step-num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; color:var(--gold); line-height:1; }
+  .step-title { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--text-dark); margin-bottom:0.4rem; }
+  .step-desc { font-size:0.84rem; color:var(--text-light); line-height:1.82; }
+
+  /* TESTIMONIALS */
+  #testimonials { padding: 5.5rem 6vw; background: var(--warm-white); }
+  .testimonials-header { margin-bottom:3rem; }
+  .testimonial-cards { display:flex; flex-direction:column; gap:1.5rem; }
+  .testimonial { background:var(--cream); border:1px solid var(--border); padding:2rem 1.5rem; border-radius:2px; position:relative; }
+  .testimonial::before { content:'\201C'; position:absolute; top:-0.4rem; left:1.5rem; font-family:'Cormorant Garamond',serif; font-size:5rem; color:var(--gold); opacity:0.25; line-height:1; }
+  .testimonial-text { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; line-height:1.72; color:var(--text-dark); margin-bottom:1.2rem; position:relative; }
+  .testimonial-author { display:flex; align-items:center; gap:1rem; }
+  .author-avatar { width:2.5rem; height:2.5rem; border-radius:50%; background:linear-gradient(135deg,var(--charcoal),var(--gold)); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1rem; color:#fff; flex-shrink:0; }
+  .author-name { font-size:0.82rem; font-weight:500; color:var(--text-dark); }
+  .author-loc { font-size:0.7rem; color:var(--text-light); }
+  .stars { color:var(--gold); font-size:0.7rem; margin-bottom:0.8rem; }
+
+  /* CTA BANNER — full photo */
+  #cta-banner { position:relative; overflow:hidden; min-height:460px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .cta-bg-img { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1200&q=80&fit=crop') center/cover no-repeat; }
+  .cta-bg-overlay { position:absolute; inset:0; background:linear-gradient(160deg, rgba(26,14,6,0.78) 0%, rgba(92,61,30,0.65) 100%); }
+  .cta-inner { position:relative; z-index:2; padding:4rem 6vw; }
+  .cta-label { color:var(--gold-light); justify-content:center; }
+  .cta-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,7vw,3rem); font-weight:400; color:#fff; margin:1rem 0 0.8rem; line-height:1.25; }
+  .cta-title em { font-style:italic; color:var(--gold-light); }
+  .cta-sub { font-size:0.85rem; color:rgba(255,255,255,0.65); max-width:30rem; margin:0 auto 2.5rem; line-height:1.85; }
+  .cta-btns { display:flex; flex-direction:column; align-items:center; gap:1rem; }
+  .btn-wa { display:inline-flex; align-items:center; gap:0.8rem; background:#25D366; color:#fff; padding:1rem 2rem; font-size:0.78rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; border-radius:2px; border:2px solid #25D366; transition:all 0.35s; width:100%; max-width:22rem; justify-content:center; }
+  .btn-wa:hover { background:transparent; color:#25D366; }
+
+  /* PORTFOLIO */
+  #portfolio { padding: 5.5rem 0 4.5rem; background: var(--cream); }
+  .portfolio-header { padding:0 6vw; margin-bottom:2rem; }
+  .filter-tabs { display:flex; gap:0.5rem; padding:0 6vw; margin-bottom:2rem; overflow-x:auto; scrollbar-width:none; }
+  .filter-tabs::-webkit-scrollbar { display:none; }
+  .filter-tab { flex-shrink:0; padding:0.5rem 1.2rem; border:1px solid var(--border); background:transparent; font-size:0.67rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-mid); cursor:pointer; border-radius:2px; transition:all 0.3s; }
+  .filter-tab.active, .filter-tab:hover { background:var(--charcoal); border-color:var(--charcoal); color:#fff; }
+  .portfolio-masonry { display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:0 3px; }
+  .portfolio-item { position:relative; overflow:hidden; cursor:pointer; }
+  .port-img { width:100%; display:block; object-fit:cover; transition:transform 0.65s ease, filter 0.5s; filter:brightness(0.92); }
+  .portfolio-item:nth-child(odd) .port-img { height:260px; }
+  .portfolio-item:nth-child(even) .port-img { height:210px; }
+  .portfolio-item:nth-child(3) .port-img, .portfolio-item:nth-child(4) .port-img { height:300px; }
+  .portfolio-item:hover .port-img { transform:scale(1.07); filter:brightness(0.75); }
+  .port-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(26,14,6,0.82),transparent 55%); display:flex; flex-direction:column; justify-content:flex-end; padding:1rem; opacity:0; transition:opacity 0.4s; }
+  .portfolio-item:hover .port-overlay { opacity:1; }
+  .port-name { font-family:'Cormorant Garamond',serif; font-size:0.95rem; color:#fff; font-style:italic; }
+  .port-label { position:absolute; bottom:0; left:0; right:0; padding:2rem 0.8rem 0.8rem; background:linear-gradient(to top,rgba(26,14,6,0.7),transparent); pointer-events:none; }
+  .port-label-name { font-family:'Cormorant Garamond',serif; font-size:0.88rem; color:#fff; font-style:italic; }
+
+  /* ABOUT PAGE */
+  #about { padding: 5.5rem 6vw 5rem; background: var(--cream); }
+  .about-portrait { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; border-radius:2px; margin-bottom:3rem; filter:brightness(0.95) saturate(1.08); }
+  .story-block { padding:1.5rem; border:1px solid var(--border); background:var(--warm-white); border-radius:2px; margin-bottom:1.5rem; }
+  .story-block-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--charcoal); margin-bottom:0.7rem; font-style:italic; }
+  .story-block-text { font-size:0.87rem; line-height:1.92; color:var(--text-light); }
+
+  /* ORDER */
+  #order { padding: 5.5rem 6vw 5rem; background: var(--warm-white); }
+  .order-options { display:flex; flex-direction:column; gap:1.5rem; margin-top:3rem; }
+  .order-option { border:1px solid var(--border); border-radius:2px; overflow:hidden; }
+  .order-option-header { padding:1.5rem; display:flex; align-items:center; gap:1rem; cursor:pointer; background:var(--cream); transition:background 0.3s; }
+  .order-option-header:hover { background:var(--beige); }
+  .option-icon { width:2.5rem; height:2.5rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+  .option-wa { background:#dcfce7; }
+  .option-form { background:var(--gold-pale); }
+  .option-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--text-dark); margin-bottom:0.2rem; }
+  .option-sub { font-size:0.75rem; color:var(--text-light); }
+  .option-badge { margin-left:auto; background:var(--charcoal); color:#fff; font-size:0.55rem; letter-spacing:0.15em; text-transform:uppercase; padding:0.3rem 0.6rem; border-radius:2px; flex-shrink:0; }
+  .option-body { padding:1.5rem; background:#fff; border-top:1px solid var(--border); display:none; }
+  .option-body.open { display:block; }
+  .form-group { margin-bottom:1.2rem; }
+  .form-group label { display:block; font-size:0.63rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-mid); margin-bottom:0.5rem; }
+  .form-group input, .form-group select, .form-group textarea { width:100%; border:1px solid var(--border); background:var(--cream); color:var(--text-dark); padding:0.8rem 1rem; font-family:'Jost',sans-serif; font-size:0.9rem; font-weight:300; border-radius:2px; outline:none; transition:border-color 0.3s; -webkit-appearance:none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--charcoal); }
+  .form-group textarea { min-height:100px; resize:vertical; }
+  .upload-area { border:1.5px dashed var(--border); background:var(--cream); padding:2rem; text-align:center; border-radius:2px; cursor:pointer; transition:border-color 0.3s; }
+  .upload-area:hover { border-color:var(--gold); }
+  .upload-icon { font-size:2rem; margin-bottom:0.5rem; opacity:0.4; }
+  .upload-text { font-size:0.8rem; color:var(--text-light); }
+  .submit-btn { width:100%; background:var(--charcoal); color:#fff; border:none; padding:1rem; font-family:'Jost',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; border-radius:2px; margin-top:1rem; transition:background 0.3s; }
+  .submit-btn:hover { background:var(--gold); color:var(--charcoal); }
+  .whatsapp-direct { display:flex; align-items:center; gap:1rem; background:#25D366; color:#fff; padding:1.2rem 1.5rem; border-radius:2px; text-decoration:none; transition:opacity 0.3s; }
+  .whatsapp-direct:hover { opacity:0.9; }
+  .wa-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; margin-bottom:0.2rem; }
+  .wa-sub { font-size:0.72rem; opacity:0.85; }
+
+  /* CONTACT */
+  #contact { padding: 5rem 6vw; background: var(--cream); }
+  .contact-grid { margin-top:3rem; display:flex; flex-direction:column; gap:2rem; }
+  .contact-item { display:flex; align-items:flex-start; gap:1.2rem; padding-bottom:2rem; border-bottom:1px solid var(--border); }
+  .contact-item:last-child { border-bottom:none; padding-bottom:0; }
+  .contact-icon { width:2.5rem; height:2.5rem; background:var(--beige); border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+  .contact-label { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem; }
+  .contact-value { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--text-dark); }
+  .social-row { display:flex; gap:1rem; margin-top:3rem; flex-wrap:wrap; }
+  .social-btn { display:flex; align-items:center; gap:0.5rem; padding:0.7rem 1.2rem; border:1px solid var(--border); border-radius:2px; text-decoration:none; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); transition:all 0.3s; background:var(--warm-white); }
+  .social-btn:hover { border-color:var(--charcoal); color:var(--charcoal); }
+
+  /* FOOTER */
+  footer { background:var(--charcoal); padding:4rem 6vw 2rem; }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; letter-spacing:0.15em; color:#fff; text-transform:uppercase; margin-bottom:1rem; }
+  .footer-logo span { color:var(--gold); }
+  .footer-tagline { font-size:0.78rem; color:rgba(255,255,255,0.38); letter-spacing:0.1em; margin-bottom:2.5rem; line-height:1.75; max-width:24rem; }
+  .footer-divider { width:2rem; height:1px; background:var(--gold); margin-bottom:2.5rem; }
+  .footer-links { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-bottom:2.5rem; }
+  .footer-links a { font-size:0.75rem; letter-spacing:0.1em; color:rgba(255,255,255,0.45); text-decoration:none; transition:color 0.3s; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:1.5rem; display:flex; flex-direction:column; gap:0.5rem; }
+  .footer-copy { font-size:0.68rem; color:rgba(255,255,255,0.22); letter-spacing:0.08em; }
+  .footer-craft { font-size:0.68rem; color:rgba(255,255,255,0.18); font-style:italic; }
+
+  /* FLOAT WA */
+  .float-wa { position:fixed; bottom:1.5rem; right:1.5rem; z-index:900; display:flex; align-items:center; background:#25D366; border-radius:50px; box-shadow:0 4px 20px rgba(37,211,102,0.4); text-decoration:none; overflow:hidden; transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  .float-wa:hover { box-shadow:0 6px 30px rgba(37,211,102,0.5); transform:translateY(-2px); }
+  .float-wa-icon { width:3.5rem; height:3.5rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .float-wa-text { display:none; font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:#fff; padding-right:1.2rem; white-space:nowrap; }
+  .float-wa:hover .float-wa-text { display:block; }
+  .float-wa-pulse { position:absolute; top:0; right:0; width:12px; height:12px; background:#ff4444; border-radius:50%; border:2px solid #25D366; animation:wa-pulse 2s infinite; }
+  @keyframes wa-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+  /* PAGES */
+  .page-section { display:none; }
+  .page-section.active { display:block; }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-left { opacity:0; transform:translateX(-22px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity:1; transform:translateX(0); }
+
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; z-index:2000; background:rgba(13,8,4,0.96); align-items:center; justify-content:center; padding:1rem; }
+  .lightbox.open { display:flex; }
+  .lightbox-img { max-width:92vw; max-height:85vh; object-fit:contain; display:block; border-radius:2px; }
+  .lightbox-close { position:fixed; top:1rem; right:1rem; width:2.5rem; height:2.5rem; background:rgba(255,255,255,0.12); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.2rem; cursor:pointer; transition:background 0.3s; z-index:10; }
+  .lightbox-close:hover { background:var(--gold); color:var(--charcoal); }
+  .lightbox-caption { position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); font-family:'Cormorant Garamond',serif; font-size:1rem; color:rgba(255,255,255,0.7); font-style:italic; letter-spacing:0.1em; white-space:nowrap; }
+
+  /* RESPONSIVE */
+  @media (min-width: 600px) {
+    .collection-grid { grid-template-columns:repeat(3,1fr); }
+    .portfolio-masonry { grid-template-columns:repeat(3,1fr); }
+    .testimonial-cards { display:grid; grid-template-columns:1fr 1fr; }
+    .services-grid { grid-template-columns:1fr 1fr; }
+    .cta-btns { flex-direction:row; justify-content:center; }
+  }
+  @media (min-width: 900px) {
+    nav { padding:0 8vw; }
+    .hero-content { padding:0 8vw 8vw; }
+    #collection, #services, #process, #testimonials, #about, #order, #contact, #portfolio { padding-left:8vw; padding-right:8vw; }
+    #about-preview { grid-template-columns:1fr 1.3fr; align-items:center; padding-left:8vw; padding-right:8vw; }
+    .services-grid { grid-template-columns:repeat(3,1fr); }
+    .testimonial-cards { display:grid; grid-template-columns:repeat(3,1fr); }
+    .footer-links { grid-template-columns:repeat(4,1fr); }
+    .footer-bottom { flex-direction:row; justify-content:space-between; align-items:center; }
+    .portfolio-item:nth-child(odd) .port-img { height:320px; }
+    .portfolio-item:nth-child(even) .port-img { height:260px; }
+  }
+</style>
 </head>
 <body>
-    
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home')">Amara<span>✦</span>Couture</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('portfolio')">Collection</a></li>
+    <li><a href="#" onclick="showPage('about')">Story</a></li>
+    <li><a href="#" onclick="showPage('order')">Order</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" onclick="toggleMenu()">✕</span>
+  <a href="#" onclick="navTo('home')">Home</a>
+  <a href="#" onclick="navTo('portfolio')">Collection</a>
+  <a href="#" onclick="navTo('about')">Our Story</a>
+  <a href="#" onclick="navTo('order')">Place Order</a>
+  <a href="#" onclick="navTo('contact')">Contact</a>
+</div>
+
+<!-- ===== HOME ===== -->
+<div id="page-home" class="page-section active">
+
+  <section class="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <div class="hero-label">Cameroon · Est. 2018</div>
+      <h1 class="hero-title">Elegance in<br><em>Every Stitch</em></h1>
+      <p class="hero-sub">Custom African fashion tailored for the modern woman. Where heritage meets haute couture.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="showPage('portfolio')">View Collection</a>
+        <a href="https://wa.me/237600000000?text=Hello%20Amara%20Couture!%20I%27d%20like%20to%20order%20a%20custom%20outfit." class="btn-ghost" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order via WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+  </section>
+
+  <div class="marquee-wrap"><div class="marquee-inner">
+    <span>Custom Couture</span><span class="dot">✦</span><span>African Heritage</span><span class="dot">✦</span><span>Handcrafted in Cameroon</span><span class="dot">✦</span><span>Wedding Gowns</span><span class="dot">✦</span><span>Traditional Wear</span><span class="dot">✦</span><span>Modern Elegance</span><span class="dot">✦</span>
+    <span>Custom Couture</span><span class="dot">✦</span><span>African Heritage</span><span class="dot">✦</span><span>Handcrafted in Cameroon</span><span class="dot">✦</span><span>Wedding Gowns</span><span class="dot">✦</span><span>Traditional Wear</span><span class="dot">✦</span><span>Modern Elegance</span><span class="dot">✦</span>
+  </div></div>
+
+  <!-- COLLECTION GRID -->
+  <section id="collection">
+    <div class="collection-header reveal">
+      <div class="section-label">Featured Designs</div>
+      <h2 class="section-title">The <em>Collection</em></h2>
+    </div>
+    <div class="collection-grid">
+
+      <div class="card tall reveal" onclick="openLightbox('https://images.unsplash.com/photo-1594938298603-c8148c4b4ae7?w=900&q=90','The Royale Gown')">
+        <img class="card-img" src="https://i.pinimg.com/736x/f6/4f/d2/f64fd2ff65940bc8ac4fabc1d8d5af3e.jpg" alt="The Royale Gown" loading="lazy">
+        <div class="card-overlay"><div class="card-name">The Royale Gown</div><div class="card-cat">Wedding / Special Occasion</div></div>
+        <div class="card-label"><div class="card-label-name">The Royale Gown</div><div class="card-label-cat">Wedding</div></div>
+      </div>
+
+      <div class="card reveal" onclick="openLightbox('https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=900&q=90','Kente Dreams')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=500&q=80&fit=crop" alt="Kente Dreams" loading="lazy">
+        <div class="card-overlay"><div class="card-name">Kente Dreams</div><div class="card-cat">Traditional Wear</div></div>
+        <div class="card-label"><div class="card-label-name">Kente Dreams</div><div class="card-label-cat">Traditional</div></div>
+      </div>
+
+      <div class="card reveal" onclick="openLightbox('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=90','Violet Sunset')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80&fit=crop" alt="Violet Sunset" loading="lazy">
+        <div class="card-overlay"><div class="card-name">Violet Sunset</div><div class="card-cat">Dresses</div></div>
+        <div class="card-label"><div class="card-label-name">Violet Sunset</div><div class="card-label-cat">Dress</div></div>
+      </div>
+
+      <div class="card tall reveal" onclick="openLightbox('https://images.unsplash.com/photo-1583846783214-7229a584a57e?w=900&q=90','Golden Hour')">
+        <img class="card-img" src="https://i.pinimg.com/1200x/2e/d9/d3/2ed9d37303164b0361f6134d5184830b.jpg" alt="Golden Hour" loading="lazy">
+        <div class="card-overlay"><div class="card-name">Golden Hour</div><div class="card-cat">Special Occasion</div></div>
+        <div class="card-label"><div class="card-label-name">Golden Hour</div><div class="card-label-cat">Occasion</div></div>
+      </div>
+
+      <div class="card reveal" onclick="openLightbox('https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900&q=90','Ankara Majesty')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=500&q=80&fit=crop" alt="Ankara Majesty" loading="lazy">
+        <div class="card-overlay"><div class="card-name">Ankara Majesty</div><div class="card-cat">Traditional Wear</div></div>
+        <div class="card-label"><div class="card-label-name">Ankara Majesty</div><div class="card-label-cat">Traditional</div></div>
+      </div>
+
+      <div class="card reveal" onclick="openLightbox('https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?w=900&q=90','Midnight Bloom')">
+        <img class="card-img" src="https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?w=500&q=80&fit=crop" alt="Midnight Bloom" loading="lazy">
+        <div class="card-overlay"><div class="card-name">Midnight Bloom</div><div class="card-cat">Dresses</div></div>
+        <div class="card-label"><div class="card-label-name">Midnight Bloom</div><div class="card-label-cat">Dress</div></div>
+      </div>
+
+    </div>
+    <div style="padding:2.5rem 6vw 0; text-align:center;">
+      <a href="#" class="read-more" onclick="showPage('portfolio')">View Full Collection →</a>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW -->
+  <section id="about-preview">
+    <div class="about-visual reveal-left">
+      <div class="about-photo-wrap">
+        <img class="about-photo" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=80&fit=crop&crop=face,center" alt="Amara — The Designer" loading="lazy">
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">The Designer</div>
+      <h2 class="section-title">Crafting <em>Timeless</em> African Fashion</h2>
+      <blockquote class="about-quote">"Every piece I create carries the soul of Africa and the spirit of a woman who knows her worth."</blockquote>
+      <p class="about-body">Born and raised in Yaoundé, Cameroon, Amara discovered her love for fabric at twelve. She blends rich Central African textile traditions with contemporary silhouettes — garments that are both rooted and forward-looking.</p>
+      <div class="about-stats">
+        <div><span class="stat-num">200+</span><span class="stat-label">Clients Served</span></div>
+        <div><span class="stat-num">7+</span><span class="stat-label">Years Experience</span></div>
+        <div><span class="stat-num">15+</span><span class="stat-label">Fabric Types</span></div>
+      </div>
+      <a href="#" class="read-more" onclick="showPage('about')">Read Her Story →</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div class="section-label">What We Create</div>
+      <h2 class="section-title" style="color:#fff;">Our <em style="color:var(--gold-light);">Specialties</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-num">01</div><div class="service-icon">👗</div><div class="service-name">Custom Dresses</div><p class="service-desc">Everyday elegance and formal gowns tailored to your exact measurements and vision.</p></div>
+      <div class="service-card reveal"><div class="service-num">02</div><div class="service-icon">🪡</div><div class="service-name">Traditional Wear</div><p class="service-desc">Authentic Ankara, Kente, and Kaba styles reimagined for the contemporary African woman.</p></div>
+      <div class="service-card reveal"><div class="service-num">03</div><div class="service-icon">💍</div><div class="service-name">Bridal & Special Occasion</div><p class="service-desc">Dream wedding gowns, engagement looks, and event wear crafted with love and precision.</p></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="process-header reveal"><div class="section-label">How It Works</div><h2 class="section-title">Your Custom <em>Journey</em></h2></div>
+    <div>
+      <div class="process-step reveal"><div class="step-num">01</div><div><div class="step-title">Reach Out via WhatsApp</div><p class="step-desc">Send us a message describing your dream outfit or share inspiration images. We respond within 24 hours.</p></div></div>
+      <div class="process-step reveal"><div class="step-num">02</div><div><div class="step-title">Consultation & Design</div><p class="step-desc">We discuss style, occasion, fabric preferences and take your measurements. A custom sketch is created for your approval.</p></div></div>
+      <div class="process-step reveal"><div class="step-num">03</div><div><div class="step-title">Handcrafted Creation</div><p class="step-desc">Our atelier begins crafting with care. You receive progress updates throughout the process.</p></div></div>
+      <div class="process-step reveal"><div class="step-num">04</div><div><div class="step-title">Final Fitting & Delivery</div><p class="step-desc">We ensure the perfect fit with final adjustments before delivering your masterpiece. Nationwide delivery available.</p></div></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="testimonials-header reveal"><div class="section-label">Client Love</div><h2 class="section-title">What They <em>Say</em></h2></div>
+    <div class="testimonial-cards">
+      <div class="testimonial reveal"><div class="stars">★★★★★</div><p class="testimonial-text">Amara created my wedding gown and I cried when I first saw it. It was everything I dreamed of and more. Every detail was perfect.</p><div class="testimonial-author"><div class="author-avatar">C</div><div><div class="author-name">Christelle N.</div><div class="author-loc">Douala, Cameroon</div></div></div></div>
+      <div class="testimonial reveal"><div class="stars">★★★★★</div><p class="testimonial-text">She understood my vision immediately. The Ankara gown for my mother's celebration was breathtaking. I'll never go anywhere else.</p><div class="testimonial-author"><div class="author-avatar">F</div><div><div class="author-name">Fatoumata D.</div><div class="author-loc">Yaoundé, Cameroon</div></div></div></div>
+      <div class="testimonial reveal"><div class="stars">★★★★★</div><p class="testimonial-text">Professional, talented, and so passionate. My dress arrived exactly on time and fit like a dream. Truly a luxury experience.</p><div class="testimonial-author"><div class="author-avatar">A</div><div><div class="author-name">Adaeze O.</div><div class="author-loc">Lagos, Nigeria</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER — real photo bg -->
+  <section id="cta-banner">
+    <div class="cta-bg-img"></div>
+    <div class="cta-bg-overlay"></div>
+    <div class="cta-inner">
+      <div class="section-label cta-label">Ready to Begin?</div>
+      <h2 class="cta-title">Have a design in mind?<br>Let's create it <em>together.</em></h2>
+      <p class="cta-sub">From first sketch to final stitch — your dream outfit is just one conversation away.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/237600000000?text=Hello%20Amara%20Couture!%20I%20have%20a%20design%20in%20mind." class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Start Your Order on WhatsApp
+        </a>
+        <a href="#" class="btn-ghost" onclick="showPage('order')" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.25);">Fill Order Form</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+<!-- ===== PORTFOLIO ===== -->
+<div id="page-portfolio" class="page-section">
+  <div style="height:64px;"></div>
+  <section id="portfolio">
+    <div class="portfolio-header reveal">
+      <div class="section-label">The Atelier</div>
+      <h2 class="section-title">Full <em>Collection</em></h2>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-top:0.8rem;line-height:1.8;">Every piece is one-of-a-kind, crafted with intention and soul.</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterPort(this,'all')">All Pieces</button>
+      <button class="filter-tab" onclick="filterPort(this,'dress')">Dresses</button>
+      <button class="filter-tab" onclick="filterPort(this,'trad')">Traditional</button>
+      <button class="filter-tab" onclick="filterPort(this,'wedding')">Bridal</button>
+    </div>
+    <div class="portfolio-masonry" id="portfolioGrid">
+      <div class="portfolio-item" data-cat="dress" onclick="openLightbox(this.querySelector('img').src,'Azure Flow')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=80&fit=crop" alt="Azure Flow" loading="lazy">
+        <div class="port-overlay"><div class="port-name">Azure Flow</div></div>
+        <div class="port-label"><div class="port-label-name">Azure Flow</div></div>
+      </div>
+      <div class="portfolio-item" data-cat="trad" onclick="openLightbox(this.querySelector('img').src,'Kente Royale')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&q=80&fit=crop" alt="Kente Royale" loading="lazy">
+        <div class="port-overlay"><div class="port-name">Kente Royale</div></div>
+        <div class="port-label"><div class="port-label-name">Kente Royale</div></div>
+      </div>
+      <div class="portfolio-item" data-cat="wedding" onclick="openLightbox(this.querySelector('img').src,'Ivory Dream')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4b4ae7?w=600&q=80&fit=crop" alt="Ivory Dream" loading="lazy">
+        <div class="port-overlay"><div class="port-name">Ivory Dream</div></div>
+        <div class="port-label"><div class="port-label-name">Ivory Dream</div></div>
+      </div>
+      <div class="portfolio-item" data-cat="dress" onclick="openLightbox(this.querySelector('img').src,'Midnight Bloom')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?w=600&q=80&fit=crop" alt="Midnight Bloom" loading="lazy">
+        <div class="port-overlay"><div class="port-name">Midnight Bloom</div></div>
+        <div class="port-label"><div class="port-label-name">Midnight Bloom</div></div>
+      </div>
+      <div class="portfolio-item" data-cat="trad" onclick="openLightbox(this.querySelector('img').src,'Ankara Gold')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1583846783214-7229a584a57e?w=600&q=80&fit=crop" alt="Ankara Gold" loading="lazy">
+        <div class="port-overlay"><div class="port-name">Ankara Gold</div></div>
+        <div class="port-label"><div class="port-label-name">Ankara Gold</div></div>
+      </div>
+      <div class="portfolio-item" data-cat="wedding" onclick="openLightbox(this.querySelector('img').src,'The Empress')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=600&q=80&fit=crop" alt="The Empress" loading="lazy">
+        <div class="port-overlay"><div class="port-name">The Empress</div></div>
+        <div class="port-label"><div class="port-label-name">The Empress</div></div>
+      </div>
+      <div class="portfolio-item" data-cat="dress" onclick="openLightbox(this.querySelector('img').src,'Crimson Tide')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=80&fit=crop" alt="Crimson Tide" loading="lazy">
+        <div class="port-overlay"><div class="port-name">Crimson Tide</div></div>
+        <div class="port-label"><div class="port-label-name">Crimson Tide</div></div>
+      </div>
+      <div class="portfolio-item" data-cat="trad" onclick="openLightbox(this.querySelector('img').src,'Sahel Spirit')">
+        <img class="port-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80&fit=crop" alt="Sahel Spirit" loading="lazy">
+        <div class="port-overlay"><div class="port-name">Sahel Spirit</div></div>
+        <div class="port-label"><div class="port-label-name">Sahel Spirit</div></div>
+      </div>
+    </div>
+    <div style="padding:3rem 0;text-align:center;">
+      <a href="https://wa.me/237600000000?text=Hello!%20I%27d%20like%20to%20order%20a%20custom%20piece." class="btn-primary" target="_blank">Order a Custom Piece</a>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="page-about" class="page-section">
+  <div style="height:64px;"></div>
+  <section id="about">
+    <div class="reveal"><div class="section-label">The Maker</div><h2 class="section-title">The Woman <em>Behind the Thread</em></h2></div>
+    <div style="height:2.5rem;"></div>
+    <img class="about-portrait reveal" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80&fit=crop&crop=face,center" alt="Amara — Fashion Designer" loading="lazy">
+    <div class="story-block reveal"><div class="story-block-title">Her Beginning</div><p class="story-block-text">Growing up in Yaoundé, Amara was surrounded by colour, texture, and the rhythmic sound of her grandmother's sewing machine. From age twelve she was stitching her own school dresses. By sixteen, she was transforming neighbours' outfits for celebrations. Fabric wasn't just material — it was language.</p></div>
+    <div class="story-block reveal"><div class="story-block-title">The Inspiration</div><p class="story-block-text">Amara draws deeply from the visual culture of Central and West Africa — the bold geometry of Kente, the fluid draping of boubou, the earthy tones of raffia. She believes African fashion is not a trend; it is a legacy. Her mission is to make that legacy wearable and relevant for today's global African woman.</p></div>
+    <div class="story-block reveal"><div class="story-block-title">The Craft</div><p class="story-block-text">Every garment begins with a conversation. Amara takes time to understand not just what her clients want to wear, but how they want to feel. She works with ethically sourced African textiles and employs local artisans, ensuring every purchase supports the community she grew up in.</p></div>
+    <div class="story-block reveal"><div class="story-block-title">The Vision</div><p class="story-block-text">Amara Couture is growing — with plans to expand internationally and open a flagship atelier in Douala. But the heart remains the same: one woman, one dream, one garment at a time. Handcrafted with love in Cameroon, worn with pride across the world.</p></div>
+    <div style="padding-top:1rem;" class="reveal"><a href="https://wa.me/237600000000?text=Hello%20Amara!%20I%27d%20love%20to%20commission%20a%20custom%20piece." class="btn-primary" target="_blank">Work with Amara</a></div>
+  </section>
+</div>
+
+<!-- ===== ORDER ===== -->
+<div id="page-order" class="page-section">
+  <div style="height:64px;"></div>
+  <section id="order">
+    <div class="reveal"><div class="section-label">Commission a Piece</div><h2 class="section-title">Place Your <em>Order</em></h2><p style="font-size:0.87rem;color:var(--text-light);margin-top:1rem;line-height:1.9;max-width:30rem;">Ready to get your custom outfit? Choose how you'd like to reach us — WhatsApp is fastest.</p></div>
+    <div class="order-options">
+      <div class="order-option reveal">
+        <div class="order-option-header" onclick="toggleOption(this)">
+          <div class="option-icon option-wa">💬</div>
+          <div><div class="option-title">Chat on WhatsApp</div><div class="option-sub">Fastest — usually within 1 hour</div></div>
+          <div class="option-badge">Recommended</div>
+        </div>
+        <div class="option-body open">
+          <p style="font-size:0.85rem;color:var(--text-light);line-height:1.8;margin-bottom:1.5rem;">Send us a message directly. Tell us about the occasion, your style inspiration, and we'll guide you through the rest.</p>
+          <a href="https://wa.me/237600000000?text=Hello%20Amara%20Couture!%20I%27d%20like%20to%20order%20a%20custom%20outfit." class="whatsapp-direct" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <div><div class="wa-title">Chat on WhatsApp Now</div><div class="wa-sub">+237 600 000 000</div></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="order-option reveal">
+        <div class="order-option-header" onclick="toggleOption(this)">
+          <div class="option-icon option-form">📝</div>
+          <div><div class="option-title">Fill Order Form</div><div class="option-sub">We'll contact you within 24 hours</div></div>
+        </div>
+        <div class="option-body">
+          <form onsubmit="submitForm(event)">
+            <div class="form-group"><label>Your Full Name</label><input type="text" placeholder="e.g. Marie Nkeng" required></div>
+            <div class="form-group"><label>Phone / WhatsApp Number</label><input type="tel" placeholder="+237 6XX XXX XXX" required></div>
+            <div class="form-group"><label>Type of Outfit</label><select required><option value="" disabled selected>Select outfit type</option><option>Custom Dress</option><option>Traditional Wear (Ankara, Kente...)</option><option>Wedding Gown</option><option>Special Occasion Outfit</option><option>Other</option></select></div>
+            <div class="form-group"><label>Occasion & Details</label><textarea placeholder="Tell us about your occasion, preferred colours, style inspiration, and delivery date..."></textarea></div>
+            <div class="form-group"><label>Inspiration Image (optional)</label><div class="upload-area" onclick="document.getElementById('fileInput').click()"><div class="upload-icon">📎</div><div class="upload-text">Tap to upload inspiration image<br><small>JPG, PNG up to 10MB</small></div></div><input type="file" id="fileInput" style="display:none" accept="image/*"></div>
+            <button type="submit" class="submit-btn">Send Order Request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div id="page-contact" class="page-section">
+  <div style="height:64px;"></div>
+  <section id="contact">
+    <div class="reveal"><div class="section-label">Get in Touch</div><h2 class="section-title">Let's <em>Connect</em></h2></div>
+    <div class="contact-grid">
+      <div class="contact-item reveal">
+        <div class="contact-icon">💬</div>
+        <div><div class="contact-label">WhatsApp (Primary)</div><div class="contact-value"><a href="https://wa.me/237600000000" target="_blank" style="color:inherit;text-decoration:none;">+237 600 000 000</a></div>
+          <a href="https://wa.me/237600000000" target="_blank" class="btn-wa" style="margin-top:1rem;max-width:18rem;font-size:0.7rem;">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Message Us Now
+          </a>
+        </div>
+      </div>
+      <div class="contact-item reveal"><div class="contact-icon">📍</div><div><div class="contact-label">Location</div><div class="contact-value">Yaoundé, Cameroon</div><p style="font-size:0.8rem;color:var(--text-light);margin-top:0.3rem;">Home fittings & atelier visits by appointment</p></div></div>
+      <div class="contact-item reveal"><div class="contact-icon">⏰</div><div><div class="contact-label">Working Hours</div><div class="contact-value">Mon – Sat · 8am – 7pm</div><p style="font-size:0.8rem;color:var(--text-light);margin-top:0.3rem;">WhatsApp messages answered daily</p></div></div>
+    </div>
+    <div class="reveal"><div class="section-label" style="margin-top:3rem;">Follow Our Work</div><div class="social-row"><a href="#" class="social-btn">📸 Instagram</a><a href="#" class="social-btn">🎵 TikTok</a><a href="#" class="social-btn">👤 Facebook</a></div></div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Amara<span>✦</span>Couture</div>
+  <p class="footer-tagline">Handcrafted African fashion for the woman who knows her worth. Yaoundé, Cameroon.</p>
+  <div class="footer-divider"></div>
+  <div class="footer-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('portfolio')">Collection</a>
+    <a href="#" onclick="showPage('about')">Our Story</a>
+    <a href="#" onclick="showPage('order')">Order</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+    <a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Amara Couture · All rights reserved</div>
+    <div class="footer-craft">Crafted with ♡ in Yaoundé, Cameroon</div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/237600000000?text=Hello%20Amara%20Couture!%20I%27d%20like%20to%20order%20a%20custom%20outfit." class="float-wa" target="_blank">
+  <div class="float-wa-icon"><svg viewBox="0 0 24 24" fill="white" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+  <span class="float-wa-text">Order Now</span>
+  <div class="float-wa-pulse"></div>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(initReveal, 60);
+}
+function navTo(id) { toggleMenu(); setTimeout(() => showPage(id), 350); }
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.getElementById('hamburger');
+  const isOpen = menu.style.display === 'flex';
+  if (isOpen) { menu.classList.remove('open'); setTimeout(() => { menu.style.display = 'none'; }, 400); ham.style.opacity = '1'; }
+  else { menu.style.display = 'flex'; setTimeout(() => menu.classList.add('open'), 10); ham.style.opacity = '0'; }
+}
+window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30); });
+function initReveal() {
+  const els = document.querySelectorAll('.reveal, .reveal-left');
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.07 });
+  els.forEach(el => { el.classList.remove('visible'); obs.observe(el); });
+}
+initReveal();
+function openLightbox(src, name) {
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  img.alt = name;
+  document.getElementById('lightboxCaption').textContent = name;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+function filterPort(btn, cat) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => { item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none'; });
+}
+function toggleOption(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.option-body').forEach(b => b.classList.remove('open'));
+  if (!isOpen) body.classList.add('open');
+}
+function submitForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.textContent = 'Request Sent ✓'; btn.style.background = '#25D366'; btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'Send Order Request'; btn.style.background = ''; btn.disabled = false; e.target.reset(); }, 3500);
+}
+document.getElementById('fileInput')?.addEventListener('change', function() {
+  if (this.files.length) { const area = this.previousElementSibling; area.querySelector('.upload-text').innerHTML = `<strong>${this.files[0].name}</strong><br><small>Selected ✓</small>`; area.style.borderColor = 'var(--gold)'; }
+});
+</script>
 </body>
 </html>
